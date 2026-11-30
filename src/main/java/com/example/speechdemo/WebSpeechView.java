@@ -7,11 +7,10 @@ import com.vaadin.flow.automation.indication.ChangeIndication.IndicationStyle;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Anchor;
-import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.ListItem;
-import com.vaadin.flow.component.html.OrderedList;
+import com.vaadin.flow.component.html.UnorderedList;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -78,21 +77,19 @@ public class WebSpeechView extends VerticalLayout {
         setMaxWidth("60em");
         add(new SpeechEventLog()); // first: it wraps the browser API before the add-on loads
         add(new H2("2. The browser does it: the Web Speech API"));
-        add(new Paragraph("Here the application owns the microphone. Four things the operating "
-                + "system's dictation cannot do for it. Note that the first three involve no "
-                + "language model: the browser turns speech into text, and plain application "
-                + "code acts on it, so a command has to be said the way the code expects. Only "
-                + "the fourth, the agent, takes a free-form sentence. Everything on this page "
-                + "listens for US English, whatever your browser's language (Settings changes "
-                + "it for the microphones, the commands stay English)."));
-        add(new TryList());
+        add(new Paragraph("Here the application owns the microphone: the browser turns speech into "
+                + "text, and the application decides what the text does. Everything on this page "
+                + "listens for US English, whatever your browser's language."));
+        add(new VoiceCommandCard(commands));
 
         form.getSite().setSuffixComponent(dictateSite);
         form.getProblem().setSuffixComponent(dictateProblem);
 
         Button openSettings = new Button("Settings", VaadinIcon.COG.create(), e -> settings.open());
         openSettings.addThemeVariants(ButtonVariant.TERTIARY);
-        add(new HorizontalLayout(commands, readAloud, openSettings, status) {{
+        add(new H3("More ways to talk to this page"));
+        add(new MoreWays());
+        add(new HorizontalLayout(readAloud, openSettings, status) {{
             setWrap(true);
             setAlignItems(FlexComponent.Alignment.CENTER);
             setWidthFull();
@@ -114,8 +111,8 @@ public class WebSpeechView extends VerticalLayout {
 
         add(new H3("Say it in your own words: an AI agent interprets the text"));
         add(new Paragraph("Speech recognition only turns speech into text; what the text means is "
-                + "up to the application. The voice commands above are parsed by plain code, so "
-                + "they work only when said the way the code expects. Here the same recognized "
+                + "up to the application. The voice commands at the top are parsed by plain code, "
+                + "so they work only when said the way the code expects. Here the same recognized "
                 + "text goes to an LLM agent instead, which works out what you meant and fills in "
                 + "the form. No fixed wording, and no parser to write."));
         add(new Paragraph(new Span("The agent operates the form through "),
@@ -162,39 +159,26 @@ public class WebSpeechView extends VerticalLayout {
         commands.setEngine(engine);
     }
 
-    /** What to try, in the order the page is built. */
-    static class TryList extends Div {
-        TryList() {
-            OrderedList list = new OrderedList(
-                    item("Hold the microphone in the Site address field, say an address, let go.",
-                            "Push-to-talk that replaces one value; Escape puts the old one back. "
-                                    + "Hold F8 instead while you are in any field."),
-                    item("With nothing focused, hold F8 (or Hold to command) and say "
-                            + "\"priority urgent and customer Borealis, book it for Friday\".",
-                            "Speech as a command: no field, the words reach a listener on the server, "
-                                    + "and a dozen regular expressions change the form. Exact wording: "
-                                    + "\"priority high\", \"customer Duo\", \"book it for Monday\", "
-                                    + "\"mark done\", \"save\". The recognizer is biased towards this "
-                                    + "screen's vocabulary."),
-                    item("Press Read aloud.",
-                            "The browser speaks the order with the voices the OS already has."),
-                    item("Say a whole job into the agent's field at the bottom, in your own words.",
-                            "The sentence becomes a goal for an AI agent that fills in the form; "
-                                    + "no fixed wording needed."));
-            list.getStyle().setMargin("0").setPaddingLeft("1.5em");
-            add(list);
-            getStyle().setBackground("var(--vaadin-background-container, rgba(128, 128, 128, 0.08))")
-                    .setBorderRadius("var(--vaadin-radius-m, 8px)")
-                    .setPadding("var(--vaadin-gap-m, 1rem)");
-            setWidthFull();
+    /** The microphones in the fields, reading back, and the settings. */
+    static class MoreWays extends UnorderedList {
+        MoreWays() {
+            getStyle().setMargin("0").setPaddingLeft("1.5em");
+            add(item("The microphone in Site address:",
+                    "hold it, say an address, let go. It replaces the value; Escape puts the old "
+                            + "one back. F8 does the same in any text field."));
+            add(item("The microphone in Problem description:",
+                    "tap to start, talk as long as you like, tap again to stop. The text is added "
+                            + "to the end."));
+            add(item("Read aloud:", "the browser speaks the work order with the voices your "
+                    + "operating system already has."));
+            add(item("Settings:", "the language of the microphones, the voice, and whether "
+                    + "recognition can stay on this device."));
         }
 
-        private static ListItem item(String action, String why) {
-            Span what = new Span(action);
-            what.getStyle().setFontWeight(600);
-            Span explain = new Span(" " + why);
-            explain.getStyle().setColor("var(--vaadin-text-color-secondary)");
-            return new ListItem(what, explain);
+        private static ListItem item(String what, String how) {
+            Span label = new Span(what);
+            label.getStyle().setFontWeight(600);
+            return new ListItem(label, new Span(" " + how));
         }
     }
 

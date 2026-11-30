@@ -58,11 +58,11 @@ public class VoiceCommandBar extends HorizontalLayout {
         });
         SpeechEventLog.report("Voice command", recognition);
 
-        hold.addThemeVariants(ButtonVariant.PRIMARY);
+        hold.addThemeVariants(ButtonVariant.PRIMARY, ButtonVariant.LARGE);
         hold.setTooltipText("Hold and say e.g. \"priority urgent and customer Borealis\", "
                 + "\"book it for Friday\", \"mark done\", \"save\". F8 holds it from anywhere; "
                 + "in a field, the words go into that field.");
-        Hint hint = new Hint("or hold F8 anywhere");
+        Hint hint = new Hint("or hold F8");
         setAlignItems(FlexComponent.Alignment.CENTER);
         setWrap(true);
         add(hold, hint);
