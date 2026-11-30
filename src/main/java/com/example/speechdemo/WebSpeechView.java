@@ -109,7 +109,7 @@ public class WebSpeechView extends VerticalLayout {
             button.getRecognition().addEndListener(t -> status.setText(""));
         }
 
-        add(new H3("Say it in your own words: an AI agent interprets the text"));
+        add(new H3("Bonus: say it in your own words, and an AI agent interprets it"));
         add(new Paragraph("Speech recognition only turns speech into text; what the text means is "
                 + "up to the application. The voice commands at the top are parsed by plain code, "
                 + "so they work only when said the way the code expects. Here the same recognized "
@@ -173,6 +173,8 @@ public class WebSpeechView extends VerticalLayout {
                     + "operating system already has."));
             add(item("Settings:", "the language of the microphones, the voice, and whether "
                     + "recognition can stay on this device."));
+            add(item("The AI agent at the bottom of the page:", "say or type a whole job in your "
+                    + "own words, no exact phrases needed, and the agent fills in the form."));
         }
 
         private static ListItem item(String what, String how) {
