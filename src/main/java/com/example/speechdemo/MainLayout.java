@@ -12,8 +12,8 @@ public class MainLayout extends AppLayout {
 
     public MainLayout() {
         addToNavbar(new DrawerToggle(), new H1("Talking to a Vaadin app") {{
-            // Scales down on a phone, where the full-size heading takes two lines
-            getStyle().setFontSize("clamp(1.125rem, 4.5vw, 1.5rem)").setMargin("0");
+            // Quieter than the page headings, and one line on a phone
+            getStyle().setFontSize("var(--aura-font-size-xl, 1.125rem)").setMargin("0");
         }});
         addToDrawer(new SideNav() {{
             for (DemoPage page : DemoPage.values()) {

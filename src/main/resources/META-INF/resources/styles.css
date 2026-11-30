@@ -6,3 +6,8 @@ html {
   --aura-background-color-dark: #0C0B2F;
   --aura-background-color-light: #D0DAFF;
 }
+
+/* Markdown content starts flush, like the pages built from components */
+vaadin-markdown > :first-child {
+  margin-top: 0;
+}
