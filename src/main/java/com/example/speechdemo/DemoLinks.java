@@ -9,6 +9,7 @@ final class DemoLinks {
     static final String POST = "https://vaadin.com/blog";
     static final String REPOSITORY = "https://github.com/mstahv/web-speech-demo";
     static final String VAADIN = "https://vaadin.com";
+    static final String WEB_SPEECH_ADDON = "https://vaadin.com/directory/component/webspeech-for-vaadin";
     static final String DRAIV = "https://vaadin.com/blog/driving-vaadin-apps-with-macros-automation-and-ai";
 
     private static final String SOURCES = REPOSITORY + "/blob/main/src/main/java/";

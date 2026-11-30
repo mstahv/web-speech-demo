@@ -1,7 +1,8 @@
 # web-speech-demo
 
 One screen (a field-service work order), three ways to talk to it: the operating system's
-dictation, the Web Speech API through the WebSpeech add-on, and a gpt-realtime conversation that
+dictation, the Web Speech API through the
+[WebSpeech add-on](https://vaadin.com/directory/component/webspeech-for-vaadin), and a gpt-realtime conversation that
 drives the screen through draiv. Built for the Vaadin blog post *Talking to your Vaadin app: three
 ways to add speech, and which one wins*.
 

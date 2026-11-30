@@ -24,7 +24,7 @@ public class WelcomeView extends VerticalLayout {
               about speech. macOS, Windows, iOS and Android type for you and click for you, as long
               as the fields and buttons have proper labels.
             - [The Web Speech API](%5$s): the browser recognizes speech and reads text aloud; the
-              app sees text. Through the WebSpeech add-on, and once as a spoken request to an AI
+              app sees text. Through the [WebSpeech add-on](%7$s), and once as a spoken request to an AI
               agent that fills in the form.
             - [A realtime voice conversation](%6$s): speech to speech with OpenAI's gpt-realtime.
               The model talks back, asks when unsure, and operates the form while you watch.
@@ -55,7 +55,7 @@ public class WelcomeView extends VerticalLayout {
         RouteConfiguration routes = RouteConfiguration.forApplicationScope();
         add(new Markdown(TEXT.formatted(DemoLinks.POST, DemoLinks.VAADIN, DemoLinks.REPOSITORY,
                 routes.getUrl(OsDictationView.class), routes.getUrl(WebSpeechView.class),
-                routes.getUrl(RealtimeView.class))));
+                routes.getUrl(RealtimeView.class), DemoLinks.WEB_SPEECH_ADDON)));
         add(new PageFooter(WelcomeView.class));
     }
 }

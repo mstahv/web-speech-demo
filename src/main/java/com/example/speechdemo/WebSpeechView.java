@@ -77,9 +77,13 @@ public class WebSpeechView extends VerticalLayout {
         setMaxWidth("60em");
         add(new SpeechEventLog()); // first: it wraps the browser API before the add-on loads
         add(new H2("2. The browser does it: the Web Speech API"));
-        add(new Paragraph("Here the application owns the microphone: the browser turns speech into "
-                + "text, and the application decides what the text does. Everything on this page "
-                + "listens for US English, whatever your browser's language."));
+        add(new Paragraph(new Span("The Web Speech API frees the developer to design dictation and "
+                + "read-aloud into the application itself, integrated with the screen, instead of "
+                + "relying on what the operating system offers. Vaadin applications use it from "
+                + "Java through the "), new Anchor(DemoLinks.WEB_SPEECH_ADDON, "WebSpeech add-on"),
+                new Span(". The browser turns speech into text; the application decides what the "
+                        + "text does. Everything on this page listens for US English, whatever your "
+                        + "browser's language.")));
         add(new VoiceCommandCard(commands));
 
         form.getSite().setSuffixComponent(dictateSite);
